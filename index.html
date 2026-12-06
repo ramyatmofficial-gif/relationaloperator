@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relational Operators Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly classroom coach, clear and encouraging, readable on a projector
+   IDEA: a see-saw that weighs two values and says True or False
+   PICTURE: the live see-saw comparer in the Concept section
+   COLOUR and TYPE: sunny yellow field, deep teal ink, coral accent; Fredoka titles, Nunito body, JetBrains Mono code
+   LAYOUT: sticky lesson bar with timer, one phase shown at a time, tiered activity cards */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0f2226);--card:light-dark(#ffffff,#163238);--ink:light-dark(#0f3b40,#eaf6f4);--soft:light-dark(#4b6b6e,#a9c7c4);--sun:light-dark(#ffd23f,#e9b824);--teal:light-dark(#0f6e74,#4fc4c4);--coral:light-dark(#f2552c,#ff7a55);--line:light-dark(#e6dcc4,#2b4a50);--ok:light-dark(#127a4a,#5fd89a);--bad:light-dark(#c0392b,#ff8a7a);--code:light-dark(#0f3b40,#0a1a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.muted{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--sun);color:#0f3b40;border-bottom:3px solid #0f3b40}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px max(4vw,14px)}
+.brand{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;margin-right:auto}
+.brand small{display:block;font:600 13px Nunito,sans-serif;opacity:.8}
+.phases{display:flex;flex-wrap:wrap;gap:6px}
+.phases a{display:flex;align-items:center;gap:6px;text-decoration:none;color:#0f3b40;background:#fff6d1;border:2px solid #0f3b40;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;min-height:40px}
+.phases a b{font-weight:600;opacity:.7}
+.phases a.on{background:#0f3b40;color:#ffd23f}
+.timer{display:flex;align-items:center;gap:6px}
+.clock{font:700 22px "JetBrains Mono",monospace;background:#0f3b40;color:#ffd23f;border-radius:10px;padding:4px 10px;min-width:92px;text-align:center}
+.timer button{background:#fff6d1;border-color:#0f3b40;color:#0f3b40;padding:6px 10px;min-height:40px}
+.bar{height:6px;background:#f5c400}.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width 1s linear}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Relational Operators in Python<small>Grade 7 · Work Education + AI · More on Python · 25 minutes</small></div>
+    <nav class="phases" id="phases">
+      <a href="#starter" data-p="starter">Starter <b>4m</b></a>
+      <a href="#concept" data-p="concept">Concept <b>7m</b></a>
+      <a href="#activity" data-p="activity">Activity <b>10m</b></a>
+      <a href="#plenary" data-p="plenary">Plenary <b>4m</b></a>
+      <a href="#homework" data-p="homework">Homework</a>
+      <a href="#teacher" data-p="teacher">Teacher</a>
+    </nav>
+    <div class="timer"><span class="clock" id="clock">25:00</span><button id="tgo">Start</button><button id="treset" aria-label="Reset timer">Reset</button></div>
+  </div>
+  <div class="bar"><i id="tbar"></i></div>
+</header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.tag{display:inline-block;font-weight:800;font-size:14px;border-radius:999px;padding:3px 12px;background:var(--teal);color:#fff;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.q{display:flex;flex-direction:column;gap:10px}
+.q .row{display:flex;flex-wrap:wrap;gap:8px}
+.q .say{font-size:19px;font-weight:600}
+.big{font-size:20px;font-weight:800;min-width:96px}
+.fb{font-weight:700;min-height:1.4em}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+button.picked-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+button.picked-no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.hook{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center;margin-bottom:18px}
+@media(max-width:700px){.hook{grid-template-columns:minmax(0,1fr)}}
+.eq{background:var(--code);color:#eaf6f4;border-radius:16px;padding:16px 18px;font:600 18px/1.7 "JetBrains Mono",monospace}
+.eq .c{color:#ffd23f}.eq .k{color:#7fe3d6}
+</style>
+<main>
+<section class="view band" id="v-starter"><div class="wrap">
+  <span class="tag">Starter · 4 minutes</span>
+  <div class="hook">
+    <div>
+      <h2>How does a game know you beat the high score?</h2>
+      <p>Every day we compare things: who is taller, which price is cheaper, whether the bus is full. A computer does this too. It asks a question and the answer is always <b>True</b> or <b>False</b>.</p>
+      <p class="muted">Quick fire: answer each question with True or False. Hands up before you click!</p>
+    </div>
+    <div class="eq">score = <span class="c">150</span><br>high_score = <span class="c">120</span><br><span class="k">print</span>(score &gt; high_score)<br>&gt;&gt;&gt; <span class="c">True</span>  🎉 New record!</div>
+  </div>
+  <div class="grid2" id="starterQ"></div>
+</div></section>
+
+<style>
+.lo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:6px 0 22px}
+.lo ul{margin:6px 0 0;padding-left:20px}
+.lab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:stretch}
+@media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-direction:column;gap:12px}
+.num{display:flex;align-items:center;gap:8px}.num label{font-weight:800;width:20px}
+.num input{width:90px;font:700 20px "JetBrains Mono",monospace;text-align:center;padding:6px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ops button{font:700 22px "JetBrains Mono",monospace}
+.ops button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.result{font:700 clamp(22px,3.4vw,30px) "JetBrains Mono",monospace;text-align:center;padding:10px;border-radius:14px}
+.result.t{background:light-dark(#dff5e9,#16402c);color:var(--ok)}.result.f{background:light-dark(#fde3dd,#4a1f19);color:var(--bad)}
+.readas{text-align:center;font-weight:700}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--teal);color:#fff;font-weight:800}
+td.op{font:700 20px "JetBrains Mono",monospace;color:var(--coral);white-space:nowrap}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:18px}
+.tips .card{border-left:6px solid var(--coral)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:600 13px Nunito,sans-serif;color:var(--soft)}}
+</style>
+<section class="view band" id="v-concept"><div class="wrap">
+  <span class="tag">Concept · 7 minutes</span>
+  <h2>Relational operators compare two values</h2>
+  <p>A <b>relational operator</b> compares the values of two operands and gives back <b>True</b> or <b>False</b>. We use them to make our programs decide.</p>
+  <div class="lo">
+    <div class="card"><h3>Learning objective</h3>To know the purpose of relational operators and use them in simple Python programs.</div>
+    <div class="card"><h3>Success criteria</h3><ul><li>I can name the 6 relational operators.</li><li>I can predict True or False for a comparison.</li><li>I can write a comparison in Python.</li></ul></div>
+  </div>
+
+  <h3>Try it: the comparison see-saw</h3>
+  <div class="lab">
+    <div class="card fig" id="seesawBox"><svg id="seesaw" aria-label="See-saw showing the two values"></svg></div>
+    <div class="card ctl">
+      <div class="num"><label for="na">a</label><button data-step="a,-1" aria-label="a minus one">−</button><input id="na" type="number" value="11"><button data-step="a,1" aria-label="a plus one">+</button></div>
+      <div class="num"><label for="nb">b</label><button data-step="b,-1" aria-label="b minus one">−</button><input id="nb" type="number" value="32"><button data-step="b,1" aria-label="b plus one">+</button></div>
+      <div class="ops" id="ops"></div>
+      <div class="eq" id="labCode"></div>
+      <div class="result" id="labRes"></div>
+      <div class="readas" id="labRead"></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:24px">The six relational operators <span class="muted" style="font:600 15px Nunito">(example with x = 8 and y = 6)</span></h3>
+  <table class="stack"><thead><tr><th>Operator</th><th>Name</th><th>Read it as</th><th>Example</th><th>Output</th></tr></thead><tbody id="opTable"></tbody></table>
+
+  <div class="tips">
+    <div class="card"><b>= is not ==</b><br><code>x = 5</code> gives x a value.<br><code>x == 5</code> asks “is x equal to 5?”</div>
+    <div class="card"><b>The answer is True or False</b><br>Python writes them with a capital letter: <code>True</code>, <code>False</code>.</div>
+    <div class="card"><b>No space inside</b><br>Write <code>&gt;=</code> and <code>&lt;=</code> together. The = always comes second.</div>
+    <div class="card"><b>Memory trick</b><br>The open side of &gt; or &lt; is a hungry mouth. It always faces the bigger number.</div>
+  </div>
+</div></section>
+
+<style>
+.tiers{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.tiers button{font-weight:800;border-width:3px}
+.tiers button.on{color:#fff}
+.t-send{--tc:#7a4fd0}.t-low{--tc:#0f6e74}.t-med{--tc:#d98a00}.t-high{--tc:#f2552c}.t-gt{--tc:#127a4a}
+.tiers button{border-color:var(--tc)}.tiers button.on{background:var(--tc)}
+.tierhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-left:8px solid var(--tc);padding:12px 16px;background:var(--card);border-radius:14px;margin-bottom:14px}
+.prog{display:flex;align-items:center;gap:10px;font-weight:800}
+.meter{width:140px;height:12px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--tc);transition:width .4s}
+.dots{font-size:26px;letter-spacing:2px;line-height:1.2}
+.qc{border-top:6px solid var(--tc)}
+.qc code.ex{font-size:20px;background:var(--code);color:#eaf6f4;padding:8px 12px;border-radius:10px;display:block;white-space:pre-wrap}
+.qc input[type=text]{font:600 18px "JetBrains Mono",monospace;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.hint{font-size:15px;color:var(--soft)}
+.speak{font-size:15px;padding:4px 10px;min-height:36px}
+.send .say{font-size:22px}.send .big{font-size:28px;min-width:110px;min-height:64px}
+.done{margin-top:16px;text-align:center;font:600 22px Fredoka,sans-serif}
+</style>
+<section class="view band" id="v-activity"><div class="wrap">
+  <span class="tag">Activity · 10 minutes</span>
+  <h2>Choose your challenge</h2>
+  <p class="muted">Pick your level: Star Explorers, Rising Coders, Code Builders, Logic Masters or Code Wizards. Finished with full marks? Move up one level.</p>
+  <div class="tiers" id="tiers"></div>
+  <div id="tierBox"></div>
+</div></section>
+
+<style>
+.traffic{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.traffic button{font-weight:800;border-width:3px}
+.tg{border-color:#127a4a}.ta{border-color:#d98a00}.tr{border-color:#c0392b}
+.traffic button.on.tg{background:#127a4a;color:#fff}.traffic button.on.ta{background:#d98a00;color:#fff}.traffic button.on.tr{background:#c0392b;color:#fff}
+</style>
+<section class="view band" id="v-plenary"><div class="wrap">
+  <span class="tag">Plenary · 4 minutes</span>
+  <h2>Exit ticket: what do you know now?</h2>
+  <div class="grid2" id="exitQ"></div>
+  <div class="card" style="margin-top:18px">
+    <h3>How confident do you feel?</h3>
+    <p>Show your traffic light: “I can use relational operators to compare values in Python.”</p>
+    <div class="traffic" id="traffic">
+      <button class="tg" data-m="Brilliant! Try the Code Wizards challenge at home.">Green: I can do it</button>
+      <button class="ta" data-m="Good effort! Re-read the operator table and try the Code Builders level again.">Amber: Nearly there</button>
+      <button class="tr" data-m="That is okay! Use the see-saw again and ask your teacher for help next lesson.">Red: I need help</button>
+    </div>
+    <p class="fb" id="trafficMsg"></p>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Talk partner (1 minute)</h3>
+    <p>Tell your partner one place in real life where a computer compares two values. Which operator does it use?</p>
+    <p class="muted">Coming next: we will use these comparisons inside <code>if</code> statements to make programs decide what to do.</p>
+  </div>
+</div></section>
+
+<section class="view band" id="v-homework"><div class="wrap">
+  <span class="tag">Homework · Research topic</span>
+  <h2>Research: “Computers that compare”</h2>
+  <p>Find out how real machines and apps make decisions by <b>comparing values</b>. Look at things around you: traffic signals, lifts, ATMs, online exam results, air conditioners, game scoreboards, shopping apps.</p>
+  <div class="grid2">
+    <div class="card"><h3>Everyone</h3><ol><li>Find <b>3 real-life examples</b> where a machine or app compares two values.</li><li>For each one, write what is compared, e.g. “the lift checks if the weight is more than 680 kg”.</li><li>Write it as a Python comparison, e.g. <code>weight &gt; 680</code>.</li><li>Say what happens when the answer is True.</li></ol></div>
+    <div class="card"><h3>Star Explorers and Rising Coders</h3><p>Find <b>2 examples</b>. Draw or stick a picture of each and write the operator (&gt;, &lt;, ==) beside it. Use the operator table from today’s lesson to help you.</p></div>
+    <div class="card"><h3>Logic Masters</h3><p>Write a short Python program for one of your examples using <code>input()</code> and <code>print()</code>, e.g. ask for a temperature and print the result of <code>temp &gt; 40</code>.</p></div>
+    <div class="card"><h3>Code Wizards</h3><p>Research: <b>how does Python compare words?</b> Why is <code>"apple" &lt; "banana"</code> True and <code>"Cat" == "cat"</code> False? Find out about ASCII / Unicode values and explain with two examples. Bonus: what does <code>10 &lt; x &lt; 20</code> mean in Python?</p></div>
+  </div>
+  <p class="muted" style="margin-top:14px">Bring your findings to the next lesson to share in a 1-minute presentation.</p>
+</div></section>
+
+<style>
+.tp td:first-child{white-space:nowrap;font-weight:800}
+details{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:12px}
+summary{font-weight:800;cursor:pointer}
+</style>
+<section class="view band" id="v-teacher"><div class="wrap">
+  <span class="tag">Teacher notes</span>
+  <h2>Lesson plan at a glance</h2>
+  <table class="stack tp"><thead><tr><th>Time</th><th>Phase</th><th>What happens</th><th>Assessment for learning</th></tr></thead><tbody>
+    <tr><td>0–4 min</td><td>Starter</td><td>Hook: game high score. Quick-fire True/False real-life comparisons. Recall = (assignment) from last lesson.</td><td>Hands up / mini whiteboards before clicking.</td></tr>
+    <tr><td>4–11 min</td><td>Concept</td><td>Explain relational operators with the see-saw (use textbook Program 4 values a = 11, b = 32). Go through the six operators table (x = 8, y = 6). Highlight = vs ==.</td><td>Ask students to predict the see-saw before changing values.</td></tr>
+    <tr><td>11–21 min</td><td>Activity</td><td>Students work on their tier in pairs. Move up a level after full marks.</td><td>Circulate; check scores on screen; target questioning.</td></tr>
+    <tr><td>21–25 min</td><td>Plenary</td><td>Exit ticket (3 questions), traffic-light self-assessment, talk partner. Set homework research.</td><td>Exit ticket score and traffic lights.</td></tr>
+  </tbody></table>
+  <details open><summary>Differentiation</summary>
+    <p><b>Star Explorers (extra support):</b> picture-based comparisons with dots, large buttons, read-aloud button, hint always visible; pair with a buddy.<br>
+    <b>Rising Coders:</b> True/False on number comparisons with instant feedback and a short reason.<br>
+    <b>Code Builders:</b> predict the output of <code>print()</code> using variables (textbook Program 4).<br>
+    <b>Logic Masters:</b> choose the operator that makes the output correct; more than one answer can be right, so they must reason.<br>
+    <b>Code Wizards (extra challenge):</b> type their own conditions for real situations (tested automatically), operator precedence and comparing text.</p>
+  </details>
+  <details><summary>Key vocabulary</summary><p>operator, operand, relational operator, comparison, Boolean, True, False, equal (==), not equal (!=), greater than, less than.</p></details>
+  <details><summary>Common misconceptions</summary><p>Using = instead of ==; writing => or =&lt; instead of &gt;= and &lt;=; typing true/false in lower case; thinking 9 &gt; 9 is True (it is False, but 9 &gt;= 9 is True).</p></details>
+  <details><summary>Curriculum link</summary><p>Grade VII Work Education + AI syllabus 2026–27, January, Unit 9 “More on Python”: logical and relational operators. Textbook chapter 8 “More on Python”, Relational Operators and Program 4.</p></details>
+</div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cmp=(a,op,b)=>({'==':a==b,'!=':a!=b,'>':a>b,'<':a<b,'>=':a>=b,'<=':a<=b})[op];
+const OPS=[['==','Equal to','is equal to'],['!=','Not equal to','is not equal to'],['>','Greater than','is greater than'],['<','Less than','is less than'],['>=','Greater than or equal to','is greater than or equal to'],['<=','Less than or equal to','is less than or equal to']];
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+
+/* views */
+const VIEWS=['starter','concept','activity','plenary','homework','teacher'];
+function show(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'starter';
+  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+  document.querySelectorAll('#phases a').forEach(a=>a.classList.toggle('on',a.dataset.p===v));
+  if(v==='concept')drawSeesaw();}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+
+/* timer */
+const PH=[['starter',4],['concept',7],['activity',10],['plenary',4]];const TOTAL=25*60;
+let left=TOTAL,tick=null,lastPhase='';
+function paint(){const m=Math.floor(left/60),s=left%60;$('#clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  $('#tbar').style.width=((TOTAL-left)/TOTAL*100)+'%';
+  let el=TOTAL-left,acc=0,cur='plenary';for(const [p,mn] of PH){acc+=mn*60;if(el<acc){cur=p;break}}
+  if(tick&&cur!==lastPhase){lastPhase=cur;location.hash=cur}}
+$('#tgo').onclick=()=>{if(tick){clearInterval(tick);tick=null;$('#tgo').textContent='Resume'}else{lastPhase='';tick=setInterval(()=>{if(left>0){left--;paint()}else{clearInterval(tick);tick=null;$('#tgo').textContent='Done';$('#clock').textContent='Time!'}},1000);$('#tgo').textContent='Pause';paint()}};
+$('#treset').onclick=()=>{clearInterval(tick);tick=null;left=TOTAL;$('#tgo').textContent='Start';paint()};
+
+/* generic question renderer */
+function tfCard(q,i,grp,cls){return `<div class="card q qc ${cls||''}" data-g="${grp}" data-i="${i}">
+  <div class="say">${q.html}</div>
+  <div class="row">${['True','False'].map(v=>`<button class="big" data-a="${v}">${v}</button>`).join('')}</div>
+  <div class="fb"></div></div>`}
+function bindTF(root,list,onScore){root.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const c=b.closest('.q');if(c.dataset.done)return;
+  const q=list[+c.dataset.i];const ok=(b.dataset.a==='True')===q.ans;c.dataset.done=1;
+  b.classList.add(ok?'picked-ok':'picked-no');const f=c.querySelector('.fb');f.className='fb '+(ok?'ok':'no');
+  f.textContent=(ok?'Correct! ':'Not quite. The answer is '+(q.ans?'True':'False')+'. ')+(q.why||'');onScore&&onScore(ok)})}
+
+/* starter */
+const ST=[
+ {html:'Riya is 12 years old. Sam is 14. Is Riya <b>older</b> than Sam?',ans:false,why:'12 is less than 14.'},
+ {html:'A bus has 30 seats and 30 students. Is the number of seats <b>equal</b> to the number of students?',ans:true,why:'30 is equal to 30.'},
+ {html:'A pen costs 5 AED and a book costs 20 AED. Is the book <b>more expensive</b> than the pen?',ans:true,why:'20 is greater than 5.'},
+ {html:'You need at least 40 marks to pass. Ali got 40. Did Ali pass?',ans:true,why:'“At least” means greater than or equal to: 40 ≥ 40.'},
+ {html:'In Python, does <code>x = 5</code> ask a question?',ans:false,why:'= gives x a value. == asks “is it equal?”'}];
+$('#starterQ').innerHTML=ST.map((q,i)=>tfCard(q,i,'st')).join('');bindTF($('#starterQ'),ST);
+
+/* concept: operator table */
+$('#opTable').innerHTML=OPS.map(([o,n,r])=>`<tr><td class="op">${esc(o)}</td><td>${n}</td><td>x ${r} y</td><td><code>x ${esc(o)} y</code></td><td><b>${cmp(8,o,6)?'True':'False'}</b></td></tr>`).join('');
+
+/* concept: see-saw lab */
+let op='>';
+$('#ops').innerHTML=OPS.map(([o])=>`<button data-op="${esc(o)}">${esc(o)}</button>`).join('');
+$('#ops').onclick=e=>{const b=e.target.closest('button');if(!b)return;op=b.dataset.op;lab()};
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const [k,d]=b.dataset.step.split(',');const inp=$('#n'+k);inp.value=(+inp.value||0)+ +d;lab()});
+$('#na').oninput=lab;$('#nb').oninput=lab;
+function lab(){const a=+$('#na').value||0,b=+$('#nb').value||0,r=cmp(a,op,b);
+  document.querySelectorAll('#ops button').forEach(x=>x.classList.toggle('on',x.dataset.op===op));
+  $('#labCode').innerHTML=`a = <span class="c">${a}</span><br>b = <span class="c">${b}</span><br><span class="k">print</span>(a ${esc(op)} b)`;
+  const R=$('#labRes');R.textContent=r?'True':'False';R.className='result '+(r?'t':'f');
+  $('#labRead').textContent=`Is ${a} ${OPS.find(x=>x[0]===op)[2]} ${b}? ${r?'Yes':'No'}, so Python prints ${r?'True':'False'}.`;
+  drawSeesaw()}
+const sv=$('#seesaw');
+function drawSeesaw(){const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const a=+$('#na').value||0,b=+$('#nb').value||0;
+  const ang=Math.max(-14,Math.min(14,(b-a)*2));const cx=W/2,cy=H*0.55,L=Math.min(W*0.4,260),bw=Math.min(84,W*0.2);
+  const col=a>b?'#f2552c':a<b?'#0f6e74':'#d98a00';const msg=a>b?'a is bigger':a<b?'b is bigger':'a and b are equal';
+  sv.innerHTML=`<rect x="0" y="${cy+52}" width="${W}" height="${H}" fill="#ffd23f" opacity=".35"/>
+  <polygon points="${cx},${cy+6} ${cx-34},${cy+54} ${cx+34},${cy+54}" fill="#0f3b40"/>
+  <g style="transition:transform .5s" transform="rotate(${ang} ${cx} ${cy})">
+   <rect x="${cx-L}" y="${cy-6}" width="${2*L}" height="12" rx="6" fill="#0f3b40"/>
+   <rect x="${cx-L}" y="${cy-6-bw}" width="${bw}" height="${bw}" rx="14" fill="#f2552c"/>
+   <text x="${cx-L+bw/2}" y="${cy-6-bw/2+9}" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="${a>999||a<-99?16:26}" fill="#fff">${a}</text>
+   <rect x="${cx+L-bw}" y="${cy-6-bw}" width="${bw}" height="${bw}" rx="14" fill="#0f6e74"/>
+   <text x="${cx+L-bw/2}" y="${cy-6-bw/2+9}" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="${b>999||b<-99?16:26}" fill="#fff">${b}</text>
+  </g>
+  <text x="${cx-L+bw/2}" y="${cy+90}" text-anchor="middle" font-family="Fredoka" font-size="18" fill="currentColor">a</text>
+  <text x="${cx+L-bw/2}" y="${cy+90}" text-anchor="middle" font-family="Fredoka" font-size="18" fill="currentColor">b</text>
+  <text x="${cx}" y="28" text-anchor="middle" font-family="Fredoka" font-size="20" fill="${col}">${msg}</text>`;}
+const ro=new ResizeObserver(drawSeesaw);ro.observe($('#seesawBox'));
+lab();
+
+/* activity tiers */
+const dots=(n,c)=>`<span class="dots" style="color:${c}">${'●'.repeat(n)}</span>`;
+const TIERS=[
+ {id:'send',cls:'t-send',name:'Star Explorers',goal:'I can say which group is bigger, smaller or the same.',hint:'Count the dots. The mouth of > or < opens to the BIGGER group.',type:'pick',opts:['>','<','=='],
+  qs:[[3,5],[6,2],[4,4],[1,7],[8,5]].map(([a,b])=>({a,b,html:`${dots(a,'#f2552c')} &nbsp;?&nbsp; ${dots(b,'#0f6e74')}`,
+   speak:`Red has ${a}. Blue has ${b}. Which sign is correct?`,valid:o=>cmp(a,o,b),why:`${a} ${a>b?'is greater than':a<b?'is less than':'is equal to'} ${b}.`}))},
+ {id:'low',cls:'t-low',name:'Rising Coders',goal:'I can say if a comparison is True or False.',hint:'Read it out loud: 7 > 3 means “Is 7 greater than 3?”',type:'tf',
+  qs:[['7 > 3',true],['4 < 2',false],['5 == 5',true],['6 != 6',false],['9 >= 9',true],['2 <= 1',false]].map(([e,ans])=>{const [a,o,b]=e.split(' ');return{html:`<code class="ex">print(${esc(e)})</code>`,ans,why:`${a} ${OPS.find(x=>x[0]===o)[2]} ${b}? ${ans?'Yes.':'No.'}`}})},
+ {id:'med',cls:'t-med',name:'Code Builders',goal:'I can predict the output of a program using variables.',hint:'Swap each variable for its value first: a = 11, b = 32.',type:'tf',
+  qs:['>','<','==','!=','>=','<='].map(o=>{const ans=cmp(11,o,32);return{html:`<code class="ex">a = 11\nb = 32\nprint(a ${esc(o)} b)</code>`,ans,why:`11 ${OPS.find(x=>x[0]===o)[2]} 32? ${ans?'Yes.':'No.'}`}})},
+ {id:'high',cls:'t-high',name:'Logic Masters',goal:'I can choose the right operator to get the output I want.',hint:'Try each operator in your head. More than one answer may be correct!',type:'pick',opts:['==','!=','>','<','>=','<='],
+  qs:[
+   {html:'<code class="ex">x = 10\ny = 4\nprint(x ___ y)   # Output: True</code>',a:10,b:4,want:true},
+   {html:'<code class="ex">print(15 ___ 15)   # Output: True</code>',a:15,b:15,want:true},
+   {html:'<code class="ex">marks = 35\nprint(marks ___ 40)   # Output: True</code>',a:35,b:40,want:true},
+   {html:'<code class="ex">print(7 ___ 7)   # Output: False</code>',a:7,b:7,want:false},
+   {html:'<code class="ex">print((4 + 6) ___ 10)   # Output: True</code>',a:10,b:10,want:true}].map(q=>({...q,valid:o=>cmp(q.a,o,q.b)===q.want}))},
+ {id:'gt',cls:'t-gt',name:'Code Wizards',goal:'I can write my own conditions and explain tricky comparisons.',hint:'Use the variable name given, an operator and a number, e.g. speed > 60',type:'mix',
+  qs:[
+   {kind:'type',html:'A student is a <b>teenager</b> if their age is 13 or more. Write the condition using <code>age</code>.',v:'age',test:x=>x>=13,tests:[10,12,13,14,19]},
+   {kind:'type',html:'The weather is <b>hot</b> when temp is above 40. Write the condition using <code>temp</code>.',v:'temp',test:x=>x>40,tests:[35,40,41,45]},
+   {kind:'type',html:'A password is <b>valid</b> only if its length is exactly 8. Write the condition using <code>length</code>.',v:'length',test:x=>x===8,tests:[6,7,8,9]},
+   {kind:'tf',html:'<code class="ex">print(5 + 3 > 7)</code>',ans:true,why:'Arithmetic is done first (precedence): 8 > 7 is True.'},
+   {kind:'tf',html:'<code class="ex">print("Cat" == "cat")</code>',ans:false,why:'Python is case-sensitive: capital C is not the same as small c.'},
+   {kind:'tf',html:'<code class="ex">print(10 / 2 == 5)</code>',ans:true,why:'10 / 2 gives 5.0, and 5.0 == 5 is True.'}]}];
+let tier='low';const score={};
+$('#tiers').innerHTML=TIERS.map(t=>`<button class="${t.cls}" data-t="${t.id}">${t.name}</button>`).join('');
+$('#tiers').onclick=e=>{const b=e.target.closest('button');if(b){tier=b.dataset.t;renderTier()}};
+function renderTier(){const t=TIERS.find(x=>x.id===tier);score[tier]={right:0,done:0};
+  document.querySelectorAll('#tiers button').forEach(b=>b.classList.toggle('on',b.dataset.t===tier));
+  const cards=t.qs.map((q,i)=>{const k=t.type==='mix'?q.kind:t.type;
+    if(k==='tf')return tfCard(q,i,t.id,t.cls+(t.id==='send'?' send':''));
+    if(k==='pick')return `<div class="card q qc ${t.cls} ${t.id==='send'?'send':''}" data-i="${i}"><div class="say">${q.html}</div>
+      ${q.speak?`<div><button class="speak" data-say="${esc(q.speak)}">🔊 Read to me</button></div>`:''}
+      <div class="row">${t.opts.map(o=>`<button class="big mono" data-op="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`;
+    return `<div class="card q qc ${t.cls}" data-i="${i}"><div class="say">${q.html}</div>
+      <div class="row"><input type="text" spellcheck="false" autocomplete="off" placeholder="${q.v} ..." aria-label="Your condition"><button class="chk">Check</button></div><div class="fb"></div></div>`}).join('');
+  $('#tierBox').innerHTML=`<div class="tierhead ${t.cls}"><div><b>${t.name}</b> · ${t.goal}<div class="hint">💡 ${t.hint}</div></div>
+    <div class="prog"><span id="sc">0 / ${t.qs.length}</span><span class="meter"><i id="mt"></i></span><button id="again">Restart</button></div></div>
+    <div class="grid2 ${t.cls}" id="tq">${cards}</div><div class="done" id="done"></div>`;
+  $('#again').onclick=renderTier;
+  const box=$('#tq');
+  const upd=ok=>{const s=score[tier];s.done++;if(ok)s.right++;$('#sc').textContent=s.right+' / '+t.qs.length;$('#mt').style.width=(s.right/t.qs.length*100)+'%';
+    if(s.done===t.qs.length){const nx=TIERS[TIERS.findIndex(x=>x.id===tier)+1];
+      $('#done').textContent=s.right===t.qs.length?(nx?`⭐ Full marks! Ready for the ${nx.name} level?`:'⭐ Full marks! You are a comparison champion!'):`You got ${s.right} out of ${t.qs.length}. Press Restart and try again!`;
+      if(tier==='send')speak($('#done').textContent.replace('⭐',''))}};
+  if(t.type==='tf'||t.type==='mix')bindTF(box,t.qs,upd);
+  box.addEventListener('click',e=>{const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say);return}
+    const b=e.target.closest('button[data-op]');if(b){const c=b.closest('.q');if(c.dataset.done)return;const q=t.qs[+c.dataset.i];const ok=q.valid(b.dataset.op);
+      const f=c.querySelector('.fb');if(!ok){b.classList.add('picked-no');f.className='fb no';f.textContent='Try again! '+(tier==='send'?'Count the dots once more.':'');if(!c.dataset.tried){c.dataset.tried=1}return}
+      c.dataset.done=1;b.classList.add('picked-ok');const all=t.opts.filter(q.valid);f.className='fb ok';
+      f.textContent=(c.dataset.tried?'Got it! ':'Correct! ')+(q.why||'')+(all.length>1?' All correct answers: '+all.join('  '):'');
+      if(tier==='send')speak('Well done!');upd(!c.dataset.tried);return}
+    const k=e.target.closest('.chk');if(k){checkType(k.closest('.q'),t,upd)}});
+  box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))checkType(e.target.closest('.q'),t,upd)});}
+function checkType(c,t,upd){if(c.dataset.done)return;const q=t.qs[+c.dataset.i];const raw=c.querySelector('input').value.trim();const f=c.querySelector('.fb');
+  const m=raw.match(/^([A-Za-z_]\w*|-?\d+(?:\.\d+)?)\s*(==|!=|>=|<=|>|<)\s*([A-Za-z_]\w*|-?\d+(?:\.\d+)?)$/);
+  if(!m){f.className='fb no';f.textContent=/=>|=</.test(raw)?'Check the order: write >= or <= (the = comes second).':/[^=!<>]=[^=]/.test(' '+raw+' ')&&!/==/.test(raw)?'Remember: use == to compare, not =.':'Write it like: '+q.v+' > 10';return}
+  const side=s=>s===q.v?null:(/^-?\d/.test(s)?+s:NaN);const L=side(m[1]),R=side(m[3]);
+  if((L===null)===(R===null)||Number.isNaN(L)||Number.isNaN(R)){f.className='fb no';f.textContent=`Use the variable ${q.v} on one side and a number on the other.`;return}
+  const bad=q.tests.filter(x=>cmp(L===null?x:L,m[2],R===null?x:R)!==q.test(x));
+  if(bad.length){f.className='fb no';f.textContent=`Not yet: when ${q.v} is ${bad[0]}, your condition gives the wrong answer. Try again!`;c.dataset.tried=1;return}
+  c.dataset.done=1;f.className='fb ok';f.textContent=`Correct! I tested ${q.v} = ${q.tests.join(', ')} and your condition works every time.`;upd(!c.dataset.tried)}
+renderTier();
+
+/* plenary */
+const EX=[
+ {html:'Which operator means <b>not equal to</b>?',opts:['=','==','!=','<>'],a:'!=',why:'!= means not equal to.'},
+ {html:'What does <code>print(5 >= 5)</code> show?',opts:['True','False','5','Error'],a:'True',why:'5 is equal to 5, so “greater than or equal to” is True.'},
+ {html:'Which one <b>asks a question</b> in Python?',opts:['x = 10','x == 10'],a:'x == 10',why:'== compares; = assigns a value.'}];
+$('#exitQ').innerHTML=EX.map((q,i)=>`<div class="card q" data-i="${i}"><div class="say">${i+1}. ${q.html}</div><div class="row">${q.opts.map(o=>`<button class="big mono" data-x="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+$('#exitQ').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;const c=b.closest('.q');if(c.dataset.done)return;const q=EX[+c.dataset.i];const ok=b.dataset.x===q.a;c.dataset.done=1;
+  b.classList.add(ok?'picked-ok':'picked-no');const f=c.querySelector('.fb');f.className='fb '+(ok?'ok':'no');f.textContent=(ok?'Correct! ':'The answer is '+q.a+'. ')+q.why};
+$('#traffic').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#traffic button').forEach(x=>x.classList.toggle('on',x===b));$('#trafficMsg').textContent=b.dataset.m};
+
+show();paint();
+}
+</script>
+</body>
+</html>
